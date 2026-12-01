@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Văn Việt Hoàng | Portfolio Cá Nhân</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Thanh điều hướng */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Khối giới thiệu chính (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 4.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background: var(--accent);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 auto 1.2rem;
+            border: 3px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto 1.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #ffffff;
+            padding: 0.7rem 1.6rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Nội dung chính */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            display: grid;
+            gap: 2rem;
+        }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-item {
+            background: var(--bg);
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 0.2rem;
+        }
+
+        /* Thẻ kỹ năng */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #eff6ff;
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Dự án / Thực hành */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            background: var(--bg);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-card p {
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.8rem 1rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        /* Chuẩn Responsive cho màn hình điện thoại (Mobile <= 640px) */
+        @media (max-width: 640px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.65rem;
+            }
+
+            .info-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Việt Hoàng<span>.dev</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#gioi-thieu">Giới thiệu</a></li>
+                    <li><a href="#ky-nang">Kỹ năng</a></li>
+                    <li><a href="#thuc-hanh">Thực hành</a></li>
+                    <li><a href="#lien-he">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="avatar-circle">VH</div>
+        <h1>Nguyễn Văn Việt Hoàng</h1>
+        <p>Sinh viên Công nghệ thông tin K67 – Trường Đại học Giao thông Vận tải (UTC). Định hướng phát triển Backend & Hệ thống dữ liệu SQL.</p>
+        <a href="#lien-he" class="btn">Kết nối với tôi</a>
+    </div>
+
+    <main>
+        <section id="gioi-thieu">
+            <h2>Thông tin cá nhân</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Họ và tên</div>
+                    <div class="info-value">Nguyễn Văn Việt Hoàng</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Mã sinh viên / Lớp</div>
+                    <div class="info-value">261211560 – CNTT3 K67</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Trường đào tạo</div>
+                    <div class="info-value">Đại học Giao thông Vận tải (UTC)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Quê quán / Nơi ở</div>
+                    <div class="info-value">Hà Tĩnh – Hiện học tập tại Hà Nội</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ky-nang">
+            <h2>Kỹ năng & Công cụ</h2>
+            <div class="skills-list">
+                <span class="skill-tag">Lập trình C / C++</span>
+                <span class="skill-tag">Python cơ bản</span>
+                <span class="skill-tag">HTML5 & CSS3 Responsive</span>
+                <span class="skill-tag">Cơ sở dữ liệu SQL</span>
+                <span class="skill-tag">Mạng máy tính & Cisco Packet Tracer</span>
+                <span class="skill-tag">Git & GitHub Pages</span>
+            </div>
+        </section>
+
+        <section id="thuc-hanh">
+            <h2>Bài tập & Dự án tiêu biểu</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Mô phỏng định tuyến liên mạng LAN</h3>
+                    <p>Thiết kế và cấu hình định tuyến giữa hai mạng con 192.168.10.0/24 và 192.168.20.0/24 trên Cisco Packet Tracer với Router 2911 và Switch 2960.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Trang Web Portfolio cá nhân</h3>
+                    <p>Xây dựng trang giới thiệu bản thân chuẩn giao diện thích ứng (Responsive) và triển khai công khai qua HTTPS trên nền tảng GitHub Pages.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="lien-he">
+            <h2>Thông tin liên hệ</h2>
+            <p><strong>Đơn vị:</strong> Khoa Công nghệ thông tin – Trường Đại học Giao thông Vận tải</p>
+            <p><strong>Hoạt động ngoại khóa:</strong> Thành viên Ban Hậu cần CLB Tin học SFIT & Đội Sự kiện CLB SVTN UTC</p>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Nguyễn Văn Việt Hoàng – Bài thực hành số 4: Mạng máy tính & Internet
+    </footer>
+
+</body>
+</html>
